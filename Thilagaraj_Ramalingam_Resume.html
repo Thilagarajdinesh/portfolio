@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thilagaraj Ramalingam - Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --text: #1a1a2e;
+            --text-secondary: #4a4a6a;
+            --text-muted: #7a7a9a;
+            --accent: #6d28d9;
+            --accent-light: #8b5cf6;
+            --accent-bg: #f5f3ff;
+            --cyan: #0891b2;
+            --border: #e5e7eb;
+            --section-bg: #fafbfc;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* ── Print Button Bar ── */
+        .print-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #1a1a2e, #2d1b69);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .print-bar-info {
+            color: #e0e0e0;
+            font-size: 0.85rem;
+        }
+
+        .print-bar-info strong {
+            color: #fff;
+        }
+
+        .print-bar-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .print-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .print-btn-primary {
+            background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+            color: #fff;
+        }
+
+        .print-btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+        }
+
+        .print-btn-outline {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .print-btn-outline:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* ── Resume Container ── */
+        .resume {
+            max-width: 820px;
+            margin: 80px auto 40px;
+            background: var(--bg);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* ── Header / Hero ── */
+        .resume-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d1b69 50%, #0f172a 100%);
+            padding: 40px 48px;
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            color: #fff;
+        }
+
+        .resume-photo {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(139, 92, 246, 0.6);
+            box-shadow: 0 0 25px rgba(139, 92, 246, 0.3);
+            flex-shrink: 0;
+        }
+
+        .resume-header-info {
+            flex: 1;
+        }
+
+        .resume-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            letter-spacing: -0.5px;
+        }
+
+        .resume-role {
+            font-size: 1.05rem;
+            color: #c4b5fd;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .resume-contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.8rem;
+            color: #d1d5db;
+        }
+
+        .resume-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .resume-contact-item svg {
+            width: 14px;
+            height: 14px;
+            stroke: #8b5cf6;
+        }
+
+        .resume-contact-item a {
+            color: #d1d5db;
+            text-decoration: none;
+        }
+
+        .resume-contact-item a:hover {
+            color: #c4b5fd;
+        }
+
+        /* ── Body Content ── */
+        .resume-body {
+            padding: 36px 48px;
+        }
+
+        /* ── Section Styling ── */
+        .resume-section {
+            margin-bottom: 28px;
+        }
+
+        .resume-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-heading {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent-bg);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-heading svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--accent-light);
+        }
+
+        /* ── Summary ── */
+        .summary-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* ── Experience ── */
+        .exp-item {
+            margin-bottom: 20px;
+        }
+
+        .exp-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .exp-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        .exp-company {
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 0.88rem;
+        }
+
+        .exp-meta {
+            text-align: right;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .exp-bullets {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .exp-bullets li {
+            position: relative;
+            padding-left: 18px;
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        .exp-bullets li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-light);
+            font-weight: bold;
+        }
+
+        /* ── Skills Grid ── */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .skill-category {
+            background: var(--section-bg);
+            border-radius: 8px;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+        }
+
+        .skill-cat-title {
+            font-weight: 700;
+            font-size: 0.82rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .skill-cat-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: var(--accent-bg);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        /* ── Education ── */
+        .edu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .edu-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .edu-degree {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .edu-school {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .edu-meta {
+            text-align: right;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        /* ── Certifications ── */
+        .cert-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .cert-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, var(--accent-bg), #ede9fe);
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid #ddd6fe;
+        }
+
+        .cert-badge svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* ── Print Styles ── */
+        @media print {
+            .print-bar {
+                display: none !important;
+            }
+
+            body {
+                background: #fff;
+                font-size: 12px;
+            }
+
+            .resume {
+                margin: 0;
+                box-shadow: none;
+                border-radius: 0;
+                max-width: 100%;
+            }
+
+            .resume-header {
+                padding: 30px 36px;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .resume-body {
+                padding: 24px 36px;
+            }
+
+            .resume-section {
+                margin-bottom: 18px;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 680px) {
+            .resume-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 24px;
+            }
+
+            .resume-contact-row {
+                justify-content: center;
+            }
+
+            .resume-body {
+                padding: 24px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .exp-header {
+                flex-direction: column;
+            }
+
+            .exp-meta {
+                text-align: left;
+            }
+
+            .edu-item {
+                flex-direction: column;
+            }
+
+            .edu-meta {
+                text-align: left;
+            }
+
+            .print-bar {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Print/Download Bar -->
+    <div class="print-bar">
+        <div class="print-bar-info">
+            📄 <strong>Thilagaraj Ramalingam</strong> — Resume
+        </div>
+        <div class="print-bar-actions">
+            <a href="index.html" class="print-btn print-btn-outline" style="position: relative; top: 0;">
+                ← Back to Portfolio
+            </a>
+            <button onclick="window.print()" class="print-btn print-btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download as PDF
+            </button>
+        </div>
+    </div>
+
+    <div class="resume">
+        <!-- ═══ HEADER ═══ -->
+        <div class="resume-header">
+            <img src="thilagaraj-photo.jpg" alt="Thilagaraj Ramalingam" class="resume-photo">
+            <div class="resume-header-info">
+                <h1 class="resume-name">Thilagaraj Ramalingam</h1>
+                <p class="resume-role">Java Backend Developer | Spring Boot | Microservices | ServiceNow</p>
+                <div class="resume-contact-row">
+                    <div class="resume-contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <span>Chennai, Tamil Nadu</span>
+                    </div>
+                    <div class="resume-contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                            </path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <a href="mailto:thilagarajramalingam6@gmail.com">thilagarajramalingam6@gmail.com</a>
+                    </div>
+                    <div class="resume-contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z">
+                            </path>
+                        </svg>
+                        <a href="tel:+919342097026">+91 9342097026</a>
+                    </div>
+                    <div class="resume-contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                            </path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                        <a href="https://linkedin.com/in/thilagarajdinesh" target="_blank">linkedin.com/in/thilagarajdinesh</a>
+                    </div>
+                    <div class="resume-contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                            </path>
+                        </svg>
+                        <a href="https://github.com/Thilagarajdinesh" target="_blank">github.com/Thilagarajdinesh</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ BODY ═══ -->
+        <div class="resume-body">
+
+            <!-- SUMMARY -->
+            <div class="resume-section">
+                <h2 class="section-heading">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    Professional Summary
+                </h2>
+                <p class="summary-text">
+                    Results-driven Java Backend Developer with 2.7+ years of hands-on professional IT experience at
+                    Infosys Limited, specializing in designing and delivering scalable REST APIs, enterprise-grade
+                    backend services, and modular microservices architectures. Highly proficient in the Java ecosystem
+                    (Spring Boot, Spring Security, JPA/Hibernate) with certified expertise on the ServiceNow platform
+                    (CSA & CAD). Focused on loose coupling, database optimization, CI/CD automation, and Agile best
+                    practices to build sustainable, modern solutions.
+                </p>
+            </div>
+
+            <!-- EXPERIENCE -->
+            <div class="resume-section">
+                <h2 class="section-heading">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                    </svg>
+                    Work Experience
+                </h2>
+
+                <div class="exp-item">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title">Technology Analyst – Java Backend Developer</div>
+                            <div class="exp-company">Infosys Limited</div>
+                        </div>
+                        <div class="exp-meta">
+                            Dec 2023 – Present<br>Chennai, Tamil Nadu
+                        </div>
+                    </div>
+                    <ul class="exp-bullets">
+                        <li><strong>Verizon Backend Development:</strong> Developed and enhanced critical cart flows and
+                            order validation features in Spring Boot, handling high transaction volumes with REST APIs.
+                        </li>
+                        <li><strong>Spring Security & Microservices:</strong> Implemented JWT token validation and
+                            secured service-to-service endpoints for My Access configurations.</li>
+                        <li><strong>SQL Performance Tuning:</strong> Optimized indices and query structures on MySQL,
+                            resulting in reduced application processing time and improved database throughput.</li>
+                        <li><strong>CI/CD Pipelines:</strong> Managed automated Jenkins configurations for building,
+                            running tests, and delivering microservices builds across test/staging servers.</li>
+                        <li><strong>Production Diagnostics:</strong> Handled root cause analysis for live issues,
+                            resolving high-priority tickets within SLA terms via Kibana logs and SLF4J dashboards.</li>
+                        <li><strong>ServiceNow Workflows:</strong> Created custom ServiceNow scripts, automation flows
+                            (Flow Designer), and platform policies aligned with CSA & CAD specifications.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- PROJECTS -->
+            <div class="resume-section">
+                <h2 class="section-heading">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                    Key Projects
+                </h2>
+
+                <div class="exp-item">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title">Verizon – Order Management & Cart Flow</div>
+                            <div class="exp-company">Java 8 · Spring Boot · Microservices · MySQL · JWT</div>
+                        </div>
+                    </div>
+                    <ul class="exp-bullets">
+                        <li>Implemented payment validation logic, coupon codes, and promotional applications.</li>
+                        <li>Designed secure user access management endpoints using JWT-based token authorization.</li>
+                        <li>Optimized SQL database query indices, reducing microservices response latency.</li>
+                    </ul>
+                </div>
+
+                <div class="exp-item">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title">ServiceNow Platform Custom Solutions</div>
+                            <div class="exp-company">ServiceNow CSA · CAD · Flow Designer · Script Includes · ITSM
+                            </div>
+                        </div>
+                    </div>
+                    <ul class="exp-bullets">
+                        <li>Created custom flows, actions, and business rule scripts using Flow Designer.</li>
+                        <li>Designed reusable Script Includes logic to automate complex business processes.</li>
+                        <li>Configured secure platform access using Access Control Lists (ACL) and user roles.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SKILLS -->
+            <div class="resume-section">
+                <h2 class="section-heading">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon
+                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                        </polygon>
+                    </svg>
+                    Technical Skills
+                </h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <div class="skill-cat-title">Backend & Frameworks</div>
+                        <div class="skill-cat-items">
+                            <span class="skill-tag">Java 8+</span>
+                            <span class="skill-tag">Spring Boot</span>
+                            <span class="skill-tag">Microservices</span>
+                            <span class="skill-tag">Spring Security</span>
+                            <span class="skill-tag">Spring Data JPA</span>
+                            <span class="skill-tag">Hibernate</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <div class="skill-cat-title">APIs & Databases</div>
+                        <div class="skill-cat-items">
+                            <span class="skill-tag">REST APIs</span>
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">JWT</span>
+                            <span class="skill-tag">JSON / XML</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <div class="skill-cat-title">DevOps & Tools</div>
+                        <div class="skill-cat-items">
+                            <span class="skill-tag">Jenkins (CI/CD)</span>
+                            <span class="skill-tag">Git / GitHub</span>
+                            <span class="skill-tag">Maven & Gradle</span>
+                            <span class="skill-tag">Postman</span>
+                            <span class="skill-tag">Kibana & SLF4J</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <div class="skill-cat-title">ServiceNow & Concepts</div>
+                        <div class="skill-cat-items">
+                            <span class="skill-tag">ServiceNow CSA</span>
+                            <span class="skill-tag">ServiceNow CAD</span>
+                            <span class="skill-tag">ITSM Module</span>
+                            <span class="skill-tag">Design Patterns</span>
+                            <span class="skill-tag">Agile / Scrum</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EDUCATION -->
+            <div class="resume-section">
+                <h2 class="section-heading">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                    </svg>
+                    Education
+                </h2>
+
+                <div class="edu-item">
+                    <div>
+                        <div class="edu-degree">B.E. – Computer Science & Engineering</div>
+                        <div class="edu-school">K.S.R. College of Engineering — CGPA: 7.62 / 10</div>
+                    </div>
+                    <div class="edu-meta">2016 – 2020</div>
+                </div>
+
+                <div class="edu-item">
+                    <div>
+                        <div class="edu-degree">HSC (Higher Secondary Course)</div>
+                        <div class="edu-school">Sri Gayathri Hr Sec School — Percentage: 80%</div>
+                    </div>
+                    <div class="edu-meta">2014 – 2016</div>
+                </div>
+
+                <div class="edu-item">
+                    <div>
+                        <div class="edu-degree">SSLC (Secondary School Leaving Certificate)</div>
+                        <div class="edu-school">Sri Gayathri Hr Sec School — Percentage: 89%</div>
+                    </div>
+                    <div class="edu-meta">2013 – 2014</div>
+                </div>
+            </div>
+
+            <!-- CERTIFICATIONS -->
+            <div class="resume-section">
+                <h2 class="section-heading">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="8" r="7"></circle>
+                        <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                    </svg>
+                    Certifications
+                </h2>
+                <div class="cert-list">
+                    <div class="cert-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        ServiceNow Certified System Administrator (CSA)
+                    </div>
+                    <div class="cert-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        ServiceNow Certified Application Developer (CAD)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Back to portfolio link uses relative path 
+        // When this page is inside assets/, go up one level
+        document.querySelectorAll('a[href="index.html"]').forEach(function (link) {
+            link.href = '../index.html';
+        });
+    </script>
+</body>
+
+</html>
